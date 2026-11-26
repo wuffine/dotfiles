@@ -1,0 +1,7 @@
+#!/bin/sh -x
+
+mmsg dispatch switch_keyboard_layout
+
+keyboard_layout="$(mmsg get keyboardlayout | jq -r '.[]')"
+
+fyi -r 228 'keyboard' "layout: $keyboard_layout"

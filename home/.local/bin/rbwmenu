@@ -1,0 +1,62 @@
+#!/bin/sh
+# A rbw(1) based password menu for copying entries or
+# their properties using the 'custom-1' keybinding to
+# the primary clipboard as paste-once. Obsoletes
+# any other utilty, such as fuzzel-rbw, which uses it's
+# Rust background to justify being so unnecessarily
+# stupid.
+
+# Uses fuzzel's icons feature, remains dormant
+# due to complexity costs.
+list() {
+	rbw list --raw | jq --arg dir "$dir" -r '.[] |
+	  {
+	    "Login": "application-certificate",
+	    "Identity": "avatar-default",
+	    "SSH Key": "application-x-executable",
+	    "Note": "text-x-generic",
+	    "Card": "emblem-shared"
+	  } as $emojis 
+	  | "\(.name)\u0000icon\u001f\(if .uris[0] then
+	      .uris[0]
+	        | sub("^[^:]+://"; "") 
+	        | $dir + split("/")[0] + ","
+		else ""
+		end)\($emojis[.type])"
+	' 
+}
+
+alias fuzzel="fuzzel --dmenu --only-match"
+
+rbw unlock
+entry="$(rbw list | sort -f | fuzzel)"
+stat=$?
+
+set -e
+
+case "$stat" in
+10)
+	rbw get --list-fields "$entry"  |
+		fuzzel --prompt="$entry: " |
+		xargs -I{} rbw get --field {} "$entry"
+	;;
+0)
+	rbw get "$entry"
+	;;
+*)
+	exit "$stat"
+	;;
+esac | {
+	# wl-clipboard will proceed to copy even if stdin
+	# was closed, which is strange, because it supports
+	# two ways to clear: either close stdin, or the -c
+	# option. Horrible. Builtin read will error on no data,
+	# unlike wl-copy..
+	read -r content
+
+	# Xwayland steals on paste-once for main clipbaord
+	wtype "$content"
+
+	fyi -a 'password menu' -t 1024 "pasted $entry"
+}
+

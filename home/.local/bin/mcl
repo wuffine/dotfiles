@@ -1,0 +1,25 @@
+#!/bin/sh -x
+
+mmsg dispatch switch_layout
+
+layout="$(mmsg get all-monitors |
+	jq -r '.monitors[] | select(.active).layout_symbol')"
+case "$layout" in
+	(T) layout=tile ;;
+	(S) layout=scroller ;;
+	(G) layout=grid ;;
+	(M) layout=monocle ;;
+	(K) layout=deck ;;
+	(CT) layout=center_tile ;;
+	(RT) layout=right_tile ;;
+	(VS) layout=vertical_scroller ;;
+	(VT) layout=vertical_tile ;;
+	(VG) layout=vertical_grid ;;
+	(VK) layout=vertical_deck ;;
+	(DW) layout=dwindle ;;
+	(F) layout=fair ;;
+	(VF) layout=vertical_fair ;;
+esac
+
+fyi -r 28182 'mango' "layout: $layout"
+

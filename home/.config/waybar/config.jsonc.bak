@@ -1,0 +1,182 @@
+{
+	"reload_style_on_change": true,
+	"modules-left": [
+		"mango/workspaces"
+	],
+	"modules-right": [
+		"group/network-modules",
+		"group/wireplumber-modules",
+		// "group/battery-modules",
+		"group/language-modules",
+		"tray",
+		"clock",
+		"group/powermenu"
+	],
+
+	"mango/workspaces": {
+		"on-click": "activate",
+		"tooltip": false,
+		"on-scroll-up": "mmsg dispatch viewtoleft_have_client",
+		"on-scroll-down": "mmsg dispatch viewtoright_have_client"
+	},
+	"wlr/taskbar": {
+		"icon-size": 16,	
+		"active-first": true,
+		"on-click": "activate",
+		"on-click-middle": "minimize",
+		"on-click-right": "close"
+	},
+
+	"group/network-modules": {
+		"modules": [
+			"network#icon",
+			"network#address"
+		],
+		"orientation": "inherit"
+	},
+	"network#icon": {
+		"format-wifi": "{icon}",
+		"format-icons": [ "󰤯", "󰤟", "󰤢", "󰤥", "󰤨" ],
+		"format-ethernet": "",
+		"format-disconnected": "󰤩",
+		"format-disabled": "󰤭",
+		"tooltip-format-wifi": "wifi: {essid} ({signalStrength}%)\n󰅃 {bandwidthUpBytes} 󰅀 {bandwidthDownBytes}",
+		"tooltip-format-ethernet": "ethernet: {ifname}\n󰅃 {bandwidthUpBytes} 󰅀 {bandwidthDownBytes}",
+		"tooltip-format-disconnected": "disconnected",
+		"tooltip-format-disabled": "disabled",
+		"on-click-right": "foot -T impala impala"
+	},
+	"network#address": {
+		"format-wifi": "{essid}",
+		"format-ethernet": "{ifname}",
+		"format-disconnected": "down",
+		"format-disabled": "disabled",
+		"tooltip-format-wifi": "wifi: {essid} ({signalStrength}%)\n󰅃 {bandwidthUpBytes} 󰅀 {bandwidthDownBytes}",
+		"tooltip-format-ethernet": "ethernet: {ifname}\n󰅃 {bandwidthUpBytes} 󰅀 {bandwidthDownBytes}",
+		"tooltip-format-disconnected": "disconnected",
+		"tooltip-format-disabled": "disabled",
+		"on-click-right": "foot -T impala impala"
+	},
+
+	"group/wireplumber-modules": {
+		"modules": [
+			"wireplumber#icon",
+			"wireplumber#volume"
+		],
+		"orientation": "inherit"
+	},
+	"wireplumber#icon": {
+		"format": "{icon}",
+		"format-muted": "󰖁",
+		"format-icons": [ "󰕿", "󰖀", "󰕾" ],
+		"on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+		"on-click-right": "foot -T wiremix wiremix -v output -m 100",
+		"tooltip-format": "volume: {volume}%"
+	},
+	"wireplumber#volume": {
+		"format": "{volume}%",
+		"format-muted": "muted",
+		"on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+		"on-click-right": "foot -T wiremix wiremix -v output -m 100",
+		"tooltip-format": "volume: {volume}%"
+	},
+
+	"group/battery-modules": {
+		"modules": [
+			"battery#icon",
+			"battery#capacity"
+		],
+		"orientation": "inherit"
+	},
+	"battery#icon": {
+		"format": "{icon}",
+		"format-icons": [ "󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹" ],
+		"format-plugged": "󰚥",
+		"format-charging": "󰂄",
+		"tooltip-format": "{timeTo}, {capacity}%"
+	},
+	"battery#capacity": {
+		"format": "{capacity}%",
+		"tooltip-format": "{timeTo}, {capacity}%"
+	},
+
+	"tray": {
+		"icon-size": 16,
+		"spacing": 10,
+		"show-passive-items": true
+	},
+
+	"group/language-modules": {
+		"modules": [
+			"mango/language#icon",
+			"mango/language#info"
+		],
+		"orientation": "inherit"
+	},
+	"mango/language#icon": {
+		"on-click": "mmsg dispatch switch_keyboard_layout",
+		"format": "󰌌"
+	},
+	"mango/language#info": {
+		"on-click": "mmsg dispatch switch_keyboard_layout",
+		"format": "{short}"
+	},
+
+	"clock": {
+		"format": "{:%H:%M}",
+		"calendar": {
+			"format": {
+				"months": "<b>{}</b>",
+				"weekdays": "<b>{}</b>",
+				"today": "<b><u>{}</u></b>"
+			},
+			"mode": "month"
+		},
+		"actions": {
+			"on-scroll-up": "shift_up",
+			"on-scroll-down": "shift_down"
+		},
+		"tooltip-format": "{calendar}"
+	},
+
+	"group/powermenu": {
+		"drawer": {
+			"children-class": "powermenu-child",
+			"transition-duration": 300,
+			"transition-left-to-right": false
+		},
+		"modules": [
+			"custom/power",
+			"custom/lock",
+			"custom/suspend",
+			"custom/exit",
+			"custom/reboot"
+		],
+		"orientation": "inherit"
+	},
+	"custom/power": {
+		"format": "󰐥",
+		"on-click": "mmsg get all-clients | jq -r ".clients[] | select(.).pid" | xargs kill; loginctl poweroff || systemctl poweroff",
+		"tooltip": false
+	},
+	"custom/lock": {
+		"format": "󰌾",
+		"on-click": "loginctl lock-session",
+		"tooltip": false
+	},
+	"custom/suspend": {
+		"format": "󰤄",
+		"on-click": "loginctl suspend || systemctl suspend",
+		"tooltip": false
+	},
+	"custom/exit": {
+		"format": "󰍃",
+		"on-click": "mmsg get all-clients | jq -r ".clients[] | select(.).pid" | xargs kill; pkill mango || loginctl terminate-user $USER",
+		"tooltip": false
+	},
+	"custom/reboot": {
+		"format": "󰜉",
+		"on-click": "mmsg get all-clients | jq -r ".clients[] | select(.).pid" | xargs kill; loginctl reboot || systemctl reboot",
+		"tooltip": false
+	}
+}

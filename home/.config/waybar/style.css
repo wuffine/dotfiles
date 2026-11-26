@@ -1,0 +1,65 @@
+@import "colors.css";
+
+* {
+	all: unset;
+	font-family: monospace;
+	font-size: 12pt;
+}
+
+tooltip,
+menu,
+window#waybar {
+	background: @surface;
+	color: @on_surface;
+}
+tooltip label { margin: 0px 8px; }
+
+menu separator { background: @surface_container; }
+
+menu menuitem {
+	background: transparent;
+	padding: 2px 4px;
+}
+menu menuitem:hover { background: @surface_container_high; }
+
+#network,
+#wireplumber,
+#battery,
+#language,
+#clock,
+#tray { padding: 0px 8px; }
+
+#workspaces button {
+	padding: 0px 8px;
+	background: @surface_container_low;
+}
+#workspaces button:hover { background: @surface_container; }
+#workspaces button.empty { background: @surface; }
+#workspaces button.empty:hover { background: @surface_container; }
+#workspaces button.active { background: @surface_container_high; }
+#workspaces button.active:hover { background: @surface_container_highest; }
+#workspaces button.urgent {
+	background: @error_container;
+	color: @on_error_container;
+}
+#workspaces button.urgent:hover {
+	background: @error;
+	color: @on_error;
+}
+
+#tray {
+	-gtk-icon-effect: dim;
+	background: @surface_container;
+}
+
+#tray > .needs-attention {
+	-gtk-icon-effect: highlight;
+	background: @error_container;
+}
+
+#network:hover,
+#wireplumber:hover,
+#battery:hover,
+#language:hover,
+#clock:hover { background: @surface_container; }
+

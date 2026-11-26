@@ -1,0 +1,164 @@
+@import "colors.css";
+
+* {
+	all: unset;
+	font-family: monospace, sans-serif;
+	font-size: 11pt;
+	font-weight: 500;
+	transition: 300ms linear;
+}
+
+tooltip,
+menu {
+	background: @surface;
+	color: @on_surface;
+}
+
+window#waybar {
+	background: rgba(20, 20, 20, 0.5);
+	color: @on_surface;
+}
+
+menu separator {
+	background: @surface_container;
+}
+
+menu menuitem {
+	background: transparent;
+	padding: 4px 8px;
+}
+
+menu menuitem:hover {
+	background: @surface_container_high;
+}
+
+tooltip label {
+	margin: 4px 8px;
+}
+
+.modules-left,
+.modules-right {
+	margin: 0 4px;
+}
+
+#custom-fuzzel,
+#workspaces,
+#workspaces button,
+#tags button,
+#taskbar,
+#taskbar button,
+#network-modules,
+#wireplumber-modules,
+#battery-modules,
+#language-modules,
+#tray,
+#clock,
+#custom-exit,
+#custom-lock,
+#custom-suspend,
+#custom-reboot,
+#custom-power {
+	background: @surface_container;
+	margin: 6px 4px;
+}
+
+#window,
+#network.address,
+#wireplumber.volume,
+#battery.capacity,
+#language.info,
+#tray,
+#clock {
+	padding: 4px 8px;
+}
+
+#custom-fuzzel,
+#network.icon,
+#wireplumber.icon,
+#battery.icon,
+#language.icon,
+#custom-exit,
+#custom-lock,
+#custom-suspend,
+#custom-reboot,
+#custom-power {
+	background: @primary_container;
+	color: @on_primary_container;
+	font-size: 13pt;
+	padding: 2px 8px;
+}
+
+#tags button,
+#workspaces button,
+#taskbar button {
+	margin: 0;
+	padding: 4px 8px;
+}
+
+#tags button.empty label,
+#workspaces button.empty label {
+	opacity: 0.4;
+}
+
+#tags button.focused,
+#workspaces button.active,
+#taskbar button.active {
+	background: @primary_container;
+	color: @on_primary_container;
+}
+
+#tags button.urgent,
+#workspaces button.urgent,
+#taskbar button.urgent {
+	background: @error_container;
+	color: @on_error_container;
+}
+
+#tray > .passive {
+	-gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+	-gtk-icon-effect: highlight;
+	background: @error_container;
+}
+
+#tags button:hover,
+#workspaces button:hover,
+#taskbar button:hover,
+#network.address:hover,
+#wireplumber.volume:hover,
+#battery.capacity:hover,
+#language.info:hover,
+#clock:hover {
+	background: @surface_container_high;
+}
+
+#tags button.urgent:hover,
+#workspaces button.urgent:hover,
+#taskbar button.urgent:hover {
+	background: @error;
+	color: @on_error;
+}
+
+#tags button.active:hover,
+#workspaces button.active:hover,
+#taskbar button.active:hover,
+#network.icon:hover,
+#wireplumber.icon:hover,
+#battery.icon:hover,
+#language.icon:hover,
+#custom-exit:hover,
+#custom-lock:hover,
+#custom-suspend:hover,
+#custom-reboot:hover,
+#custom-power:hover {
+	background: @tertiary_container;
+	color: @on_tertiary_container;
+}
+
+#tags button.empty:hover label,
+#workspaces button.empty:hover label {
+	opacity: 1;
+}
+

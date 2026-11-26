@@ -1,0 +1,17 @@
+#!/usr/bin/env dash
+# Logout menu
+
+opt=$(printf "shutdown\nreboot\nsleep\nlock\nstop auto-sleep\nstart auto-sleep" |
+    fuzzel -dp "power options: ")
+
+case "$opt" in
+    "shutdown") mmsg get all-clients | jq -r ".clients[] | select(.).pid" | xargs kill; loginctl poweroff || systemctl poweroff ;;
+    "reboot") mmsg get all-clients | jq -r ".clients[] | select(.).pid" | xargs kill; loginctl reboot || systemctl reboot ;;
+    "sleep") mmsg get all-clients | jq -r ".clients[] | select(.).pid" | xargs kill; loginctl suspend || systemctl suspend ;;
+    "lock") swaylock -f ;;
+    "stop auto-sleep") pkill swayidle ;;
+    "start auto-sleep") swayidle ;;
+    *) exit 1 ;;
+esac
+
+[ "$opt" ] && fyi "$opt"
